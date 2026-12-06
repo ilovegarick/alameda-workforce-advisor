@@ -92,14 +92,22 @@
   <section class="shell workspace" id="interactive-planner" aria-label="Career planner" hidden>
     <form id="preferences" class="panel">
       <h2>Your starting point</h2>
+      <p>Start with your recent work or choose the skills you use. For any specific job title, <a href="explore.html">search the full occupation catalog</a>.</p>
       <fieldset id="preferences-controls" disabled>
         <label for="background">Recent work</label>
         <select id="background" name="background">
+          <option value="other">Choose a background or select skills below</option>
+          <option value="technology">Software development or engineering</option>
+          <option value="testing">Software testing or QA</option>
+          <option value="delivery">Program or project management</option>
+          <option value="it">IT support or systems</option>
+          <option value="trades">Construction, trades or manufacturing</option>
+          <option value="healthcare">Healthcare</option>
           <option value="retail">Retail or customer service</option>
           <option value="office">Office or administration</option>
           <option value="warehouse">Warehouse or fulfillment</option>
           <option value="hospitality">Hospitality or food service</option>
-          <option value="other">Other or entering the workforce</option>
+          <option value="entry">Other or entering the workforce</option>
         </select>
         <fieldset class="group">
           <legend>Skills you can bring</legend>
@@ -107,12 +115,16 @@
         </fieldset>
         <label for="goal">Work goal</label>
         <select id="goal" name="goal">
-          <option value="">Explore the catalog</option>
+          <option value="">Explore career options</option>
+          <option value="stay-tech">Stay in technology or IT</option>
+          <option value="transfer-skills">Find roles that use my transferable skills</option>
           <option value="retail">Paid retail work</option>
           <option value="office">Office work</option>
           <option value="dispatch">Dispatch jobs</option>
           <option value="welding">Welding training</option>
         </select>
+        <details><summary>Optional schedule and work needs</summary>
+        <p class="hint">Hours and transit add checks to your action plan. Urgency puts the job search first. Mostly seated work narrows the sample paths. The unemployment option adds EDD guidance.</p>
         <label for="availability">Work hours you can accept <span class="hint">(optional)</span></label>
         <input id="availability" name="availability" type="text" maxlength="60" placeholder="Example: weekdays 9 a.m. to 2 p.m.">
         <fieldset class="group">
@@ -124,15 +136,20 @@
             <label><input id="benefits" name="benefits" type="checkbox"> Include guidance on training while receiving unemployment</label>
           </div>
         </fieldset>
+        </details>
         <label for="zip">ZIP code for training</label>
         <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" value="94612" required>
         <fieldset class="group">
           <legend>Industries to compare</legend>
-          <p class="hint">Leave all unchecked to compare across industries.</p>
+          <p class="hint">Leave all unchecked to compare across industries. The first five follow <a href="https://budget.alamedacountyca.gov/Content/pdf/FY25-26/Proposed%20Budget%20Ver%206.10.25%20with%20blank%20pages%20with%20letter%20344pm%20%28links%20fixed%29%20Revised%20at%204_59%20pm.pdf#page=26">Alameda County’s 2024 jobs ranking</a>.</p>
           <div class="options">
-            <label><input type="checkbox" name="industry" value="Healthcare"> Healthcare</label>
-            <label><input type="checkbox" name="industry" value="Logistics"> Logistics</label>
+            <label><input type="checkbox" name="industry" value="Healthcare"> Health care and social assistance</label>
+            <label><input type="checkbox" name="industry" value="Government"> Government</label>
             <label><input type="checkbox" name="industry" value="Manufacturing"> Manufacturing</label>
+            <label><input type="checkbox" name="industry" value="Professional, scientific and technical services"> Professional, scientific and technical services (includes tech and IT paths)</label>
+            <label><input type="checkbox" name="industry" value="Retail trade"> Retail trade</label>
+            <label><input type="checkbox" name="industry" value="Construction and trades"> Construction and trades</label>
+            <label><input type="checkbox" name="industry" value="Logistics"> Transportation, warehousing and logistics</label>
           </div>
         </fieldset>
         <label for="prep">Time for training</label>
@@ -180,7 +197,7 @@
         <p id="posting-target"></p>
         <div id="posting-rows"></div>
       </details>
-      <p class="wage-note">Card wages are May 2023 San Francisco–Oakland–Hayward medians across experience levels. They are neither local to other ZIP codes nor starting offers.</p>
+      <p class="wage-note">Where shown, card wages are May 2023 San Francisco–Oakland–Hayward medians across experience levels. They are neither local to other ZIP codes nor starting offers.</p>
       <div id="results" class="cards"></div>
       <section class="funding" aria-labelledby="funding-title">
         <h3 id="funding-title">Explore WIOA training funding</h3>

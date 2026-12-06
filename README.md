@@ -6,6 +6,10 @@ An independent CSE 642 student project for exploring career options, comparing j
 
 Download and extract the complete ZIP, then open `index.html` in a browser. Keep the files together. Career exploration and shortlist export work offline. Live job listings and external referral links need internet access. The app requires no installation, Node server, API key, or account.
 
+## Career comparison
+
+The starting form includes software development, QA, program or project management, and IT support. Compare sample paths across the five largest sectors in the county’s 2024 jobs chart, plus construction and logistics. Use the full occupation catalog for any specific title. [Alameda County proposed budget, local economy chart](https://budget.alamedacountyca.gov/Content/pdf/FY25-26/Proposed%20Budget%20Ver%206.10.25%20with%20blank%20pages%20with%20letter%20344pm%20%28links%20fixed%29%20Revised%20at%204_59%20pm.pdf#page=26)
+
 ## Pilot employer feeds
 
 This pilot reads public Greenhouse and Lever job boards from 15 selected employers. Openings vary by location and date. Employers are listed as sources and their inclusion implies no partnership or endorsement. Search terms and ZIP codes stay in the browser. Use [CalJOBS](https://www.caljobs.ca.gov/) for a broader search.

@@ -4,13 +4,21 @@ const WorkforcePlanner = (() => {
   const skillLabels = {
     service: 'Helping customers', scheduling: 'Scheduling', records: 'Keeping records',
     inventory: 'Managing inventory', coordination: 'Coordinating work',
-    quality: 'Checking quality', handsOn: 'Hands-on work'
+    quality: 'Checking quality', handsOn: 'Hands-on work',
+    development: 'Writing software', testing: 'Testing software', debugging: 'Troubleshooting systems',
+    data: 'Analyzing data', delivery: 'Leading projects or programs', documentation: 'Writing technical documentation'
   };
   const presets = {
     retail: ['service', 'scheduling', 'inventory', 'coordination'],
     office: ['service', 'scheduling', 'records', 'coordination'],
     warehouse: ['inventory', 'records', 'coordination', 'handsOn'],
     hospitality: ['service', 'scheduling', 'coordination', 'handsOn'],
+    technology: ['development', 'debugging', 'data'],
+    testing: ['testing', 'debugging', 'quality', 'documentation'],
+    delivery: ['delivery', 'coordination', 'documentation', 'scheduling'],
+    it: ['debugging', 'service', 'documentation', 'records'],
+    trades: ['handsOn', 'quality', 'debugging'],
+    healthcare: ['records', 'service', 'scheduling'],
     other: []
   };
   const catalog = [
@@ -55,13 +63,20 @@ const WorkforcePlanner = (() => {
       work: 'Inspect materials and products and record whether they meet specifications.',
       learn: 'Explore gauges, measuring tools, and reading product specifications.',
       action: 'Ask a local employer what measuring tools entry-level inspectors use.'
-    }
+    },
+    {"code":"15-1252.00","title":"Software developer","industry":"Professional, scientific and technical services","skills":["development","debugging","data"],"training":"Software Development","work":"Design, build, and maintain software.","learn":"Compare stack requirements and build a small project that demonstrates the gaps you close.","action":"Match recent projects to the requirements of two software developer postings.","preparation":2,"hourly":null},
+    {"code":"15-1253.00","title":"Software QA analyst or tester","industry":"Professional, scientific and technical services","skills":["testing","debugging","quality","documentation"],"training":"Software Quality Assurance","work":"Design tests, reproduce defects, and verify software changes.","learn":"Refresh API testing, automation, test design, and defect reporting.","action":"Prepare a test plan and a reproducible defect report using a sample app.","preparation":1,"hourly":null},
+    {"code":"13-1082.00","title":"Project management specialist","industry":"Professional, scientific and technical services","skills":["delivery","coordination","documentation","scheduling"],"training":"Project Management","work":"Coordinate schedules, budgets, risks, and delivery across teams.","learn":"Compare Agile delivery, stakeholder communication, and reporting requirements.","action":"Use one past project to show scope, risks, stakeholders, and measurable outcomes.","preparation":1,"hourly":null},
+    {"code":"15-1232.00","title":"IT support specialist","industry":"Professional, scientific and technical services","skills":["debugging","service","documentation","records"],"training":"Information Technology Support","work":"Troubleshoot devices and software and document support requests.","learn":"Review endpoint troubleshooting, account support, and ticketing tools.","action":"Compare two help-desk postings for support scope and credentials.","preparation":1,"hourly":null},
+    {"code":"43-9061.00","title":"Public agency office clerk","industry":"Government","skills":["records","service","documentation","coordination"],"training":"Office Administration","work":"Maintain records and support public-facing office operations.","learn":"Review agency application instructions and minimum qualifications.","action":"Find an agency classification and check the application deadline and any exam.","preparation":0,"hourly":null},
+    {"code":"41-2031.00","title":"Retail sales associate","industry":"Retail trade","skills":["service","inventory","coordination"],"training":"Retail Sales","work":"Help customers, explain products, and replenish merchandise.","learn":"Review point-of-sale systems, inventory procedures, and product knowledge.","action":"Check postings for hours, weekend shifts, and training.","preparation":0,"hourly":null},
+    {"code":"47-2111.00","title":"Electrician","industry":"Construction and trades","skills":["handsOn","debugging","quality"],"training":"Electrician Apprenticeship","work":"Install, maintain, and troubleshoot electrical systems.","learn":"Review registered apprenticeship entry requirements and classroom expectations.","action":"Check current application dates and prerequisites with an apprenticeship sponsor.","preparation":2,"hourly":null}
   ];
 
   function evaluateCareer(role, {skills, preparation, pay}) {
     const shared = role.skills.filter(skill => skills.includes(skill));
     const preparationTradeoff = role.preparation > preparation;
-    const payStatus = pay === null ? 'unset' : role.hourly >= pay ? 'at-or-above' : 'below';
+    const payStatus = pay === null ? 'unset' : role.hourly === null ? 'unavailable' : role.hourly >= pay ? 'at-or-above' : 'below';
     const score = shared.length * 3 - Math.max(0, role.preparation - preparation) * 2
       + Number(payStatus === 'at-or-above');
     return {role, shared, preparationTradeoff, payStatus, score};
@@ -69,7 +84,9 @@ const WorkforcePlanner = (() => {
 
   function careerMatchesGoal(role, {goal = '', seated = false}) {
     if (goal === 'welding' || goal === 'dispatch') return false;
+    if (goal === 'stay-tech' && role.industry !== 'Professional, scientific and technical services') return false;
     if (!seated && goal !== 'office') return true;
+    if (goal !== 'office' && role.industry === 'Professional, scientific and technical services') return true;
     return ['43-6013.00', '43-5061.00'].includes(role.code);
   }
 
@@ -86,7 +103,10 @@ const WorkforcePlanner = (() => {
       industriesShown.add(role.industry);
       return true;
     });
-    return diverse.concat(ranked.filter(result => !diverse.includes(result))).slice(0, 3);
+    if (goal === 'stay-tech') return ranked;
+    if (goal === 'transfer-skills') return diverse.filter(result => result.shared.length).slice(0, 5);
+    if (industries.length) return diverse.concat(ranked.filter(result => !diverse.includes(result))).slice(0, Math.max(5, industries.length));
+    return diverse;
   }
 
   const sources = {
@@ -121,14 +141,15 @@ const WorkforcePlanner = (() => {
       });
     }
 
-    const searchTerm = {
+    const focus = {
       retail: 'cashier or retail associate',
       office: 'office assistant or receptionist',
       dispatch: 'dispatcher or dispatch coordinator',
       welding: 'welder or welding helper'
-    }[goal] || (seated ? 'production planning clerk or office assistant' : 'a job title you want to pursue');
+    }[goal] || '';
+    const searchTerm = focus || (seated ? 'production planning clerk or office assistant' : 'a job title you want to pursue');
     const jobSearch = new URL(sources.jobSearch);
-    jobSearch.search = new URLSearchParams({keyword: goal || seated ? searchTerm.split(' or ')[0] : '', location: zip, radius: '25', curPage: '1'});
+    jobSearch.search = new URLSearchParams({keyword: focus || seated ? searchTerm.split(' or ')[0] : '', location: zip, radius: '25', curPage: '1'});
     const facts = [
       (urgent ? 'Look for paid shifts first. ' : '') + 'Search for ' + searchTerm + ' near ' + zip + '.',
       availability ? 'Ask the employer to confirm shifts within your stated availability (' + availability + ').' : '',
@@ -184,4 +205,5 @@ const WorkforcePlanner = (() => {
 
   return {catalog, presets, skillLabels, compareCareers, evaluateCareer, careerMatchesGoal, trainingUrl, nextSteps, assessPosting};
 })();
+
 

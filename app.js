@@ -57,7 +57,7 @@
   }
 
   function applyPreset() {
-    const selected = presets[form.elements.background.value];
+    const selected = presets[form.elements.background.value] || [];
     for (const input of skillOptions.querySelectorAll('input')) {
       input.checked = selected.includes(input.value);
     }
@@ -77,9 +77,10 @@
     const card = element('article', '', 'card');
     const heading = element('h3', role.title);
     const wage = element('p', '', 'wage');
-    wage.append(element('strong', currency.format(role.hourly)), document.createTextNode(' / hour median'));
+    if (role.hourly === null) wage.textContent = 'Historical wage benchmark unavailable';
+    else wage.append(element('strong', currency.format(role.hourly)), document.createTextNode(' / hour median'));
     card.append(element('p', role.industry, 'industry'), heading, element('p', role.work), wage);
-    if (payStatus !== 'unset') {
+    if (['below', 'at-or-above'].includes(payStatus)) {
       card.append(element('p', payStatus === 'below' ? 'Bay Area benchmark below your target' : 'Bay Area benchmark at or above your target', 'tradeoff'));
     }
 
@@ -348,7 +349,7 @@
     results.replaceChildren(...shortlist.map(row => renderCard(row, comparedZip)));
     status.textContent = shortlist.length
       ? (initial ? 'Starting example · ' : '') + shortlist.length + ' paths to explore'
-      : 'No paths in the six-role catalog match these settings. Use the next steps below.';
+      : 'No sample paths match these settings. Try fewer filters or search the full occupation catalog.';
     renderActionPlan(actionSteps);
     const publicSearch = actionSteps.flatMap(step => step.links)
       .find(item => item.label === 'Open CareerOneStop Job Finder');
@@ -405,7 +406,7 @@
       ...rows.flatMap(({role, shared, preparationTradeoff, payStatus}) => [
         '',
         role.title + ' — ' + role.industry,
-        'Historical median: ' + currency.format(role.hourly) + ' per hour' +
+        (role.hourly === null ? 'Historical wage benchmark unavailable' : 'Historical median: ' + currency.format(role.hourly) + ' per hour') +
           (payStatus === 'below' ? ' (below target)' : payStatus === 'at-or-above' ? ' (meets target)' : ''),
         'Skills I can bring: ' + (shared.map(skill => skillLabels[skill]).join(', ') || 'No overlap with selected skills'),
         'What to learn: ' + role.learn,
