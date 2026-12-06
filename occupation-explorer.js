@@ -7,10 +7,11 @@ const localTitles = {
   '15-1253.00': ['software QA tester', 'QA tester'],
   '15-1299.09': ['technical program manager', 'IT program manager'],
   '13-1082.00': ['project manager'],
-  '53-3032.00': ['CDL Class A driver', 'Class A CDL driver', 'CDL Class A license driver', 'truck driver class A'],
+  '53-3032.00': ['CDL', 'Class A CDL', 'CDL Class A', 'CDL Class A driver', 'Class A CDL driver', 'CDL Class A license driver', 'truck driver class A'],
   '47-2061.00': ['construction worker'],
   '47-2031.00': ['carpenter'],
   '47-2111.00': ['electrician'],
+  '47-2152.00': ['sprinkler fitter', 'fire sprinkler fitter', 'pipefitter'],
   '29-1292.00': ['dental hygienist']
 };
 const clean = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'')
@@ -92,6 +93,7 @@ function detail(code) {
   if (!role) return null;
   return {edition:database.edition, code:role.code, title:role.title, description:role.description, jobKeyword:localJobKeywords[code] || role.title,
     related:role.related.slice(0,6).map(id=>({code:id,title:byCode.get(id).title})),
+    trade: role.code.startsWith('47-') && Boolean(pathways[role.code]),
     pathways:pathways[role.code] || [training]};
 }
 

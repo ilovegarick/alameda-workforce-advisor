@@ -25,14 +25,38 @@
     title.tabIndex = -1;
     const actions = el('ul');
     const jobs = el('li');
-    jobs.append(link('Look for openings from selected employers','index.html?job=' + encodeURIComponent(role.jobKeyword.slice(0,60)) + '#live-jobs'));
+    const focus = new URLSearchParams({occupation:role.title, keyword:role.jobKeyword.slice(0,60)});
+    jobs.append(link('Use this occupation in my job plan','index.html#' + focus));
     const wider = el('li');
     wider.append(link('Search California openings on CalJOBS','https://www.caljobs.ca.gov/'));
     const profile = el('li');
     profile.append(link('View the O*NET profile','https://www.onetonline.org/link/summary/' + role.code));
     actions.append(jobs,wider,profile);
 
-    const sections = [title,el('p',role.description),el('h3','Look for work in this occupation'),actions];
+    const sections = [title,el('p',role.description)];
+    const intentLabel = el('label','What do you want to do next?');
+    intentLabel.htmlFor = 'career-intent';
+    const intent = el('select');
+    intent.id = 'career-intent';
+    for (const [value,text] of [
+      ['same','Find similar work'], ['related','Use my skills in a different role'],
+      ['training','Explore training for this work']
+    ]) {
+      const option = el('option',text);
+      option.value = value;
+      intent.append(option);
+    }
+    const samePanel = el('section');
+    const relatedPanel = el('section');
+    const trainingPanel = el('section');
+    samePanel.append(el('h3','Look for work in this occupation'),actions);
+    const updateIntent = () => {
+      samePanel.hidden = intent.value !== 'same';
+      relatedPanel.hidden = intent.value !== 'related';
+      trainingPanel.hidden = intent.value !== 'training';
+    };
+    intent.addEventListener('change',updateIntent);
+    sections.push(intentLabel,intent,samePanel,relatedPanel,trainingPanel);
     if (role.related.length) {
       const neighbors = el('ul');
       for (const item of role.related) {
@@ -43,10 +67,11 @@
         row.append(button);
         neighbors.append(row);
       }
-      sections.push(el('h3','Explore related work'),
+      relatedPanel.append(el('h3','Explore related work'),
         el('p','O*NET identifies similarities between occupations. Employers may require different credentials or experience.'),neighbors);
     }
-    sections.push(el('h3','Prepare or change careers'));
+    else relatedPanel.append(el('p','No related occupations are listed for this profile. Try another title or start with your skills.'),link('Compare paths by skill','index.html#planner'));
+    trainingPanel.append(el('h3','Prepare for this work'));
     const pathCards = [];
     if (role.pathways.some(path=>path.stage)) {
       const label = el('label', 'Your Class A status');
@@ -61,7 +86,33 @@
       stage.addEventListener('change', () => {
         for (const card of pathCards) card.hidden = stage.value !== 'both' && card.dataset.stage !== stage.value;
       });
-      sections.push(label,stage);
+      intent.value = 'training';
+      trainingPanel.append(label,stage);
+    }
+    if (role.trade) {
+      intent.value = 'training';
+      const label = el('label','Your experience in this trade');
+      label.htmlFor = 'trade-stage';
+      const stage = el('select');
+      stage.id = 'trade-stage';
+      for (const [value,text] of [
+        ['both','Compare both routes'], ['experienced','I already work in this trade'],
+        ['entry','I am entering this trade']
+      ]) {
+        const option = el('option',text);
+        option.value = value;
+        stage.append(option);
+      }
+      const experienced = el('div');
+      experienced.append(el('h4','Build on your trade experience'),
+        el('p','Compare journey-level and lead or foreperson postings. Check which credentials, logged hours, or supervisory experience each employer requires. Ask a sponsor about credit for prior experience if you are changing crafts.'),
+        link('Use this occupation in my job plan','index.html#' + focus));
+      const updateTrade = () => {
+        experienced.hidden = stage.value === 'entry';
+        for (const card of pathCards) card.hidden = stage.value === 'experienced';
+      };
+      stage.addEventListener('change',updateTrade);
+      trainingPanel.append(label,stage,experienced);
     }
     for (const path of role.pathways) {
       const card = el('div');
@@ -81,8 +132,9 @@
       }
       card.append(resources);
       pathCards.push(card);
-      sections.push(card);
+      trainingPanel.append(card);
     }
+    updateIntent();
     detail.replaceChildren(...sections);
     detail.hidden = false;
     title.focus();
@@ -131,4 +183,9 @@
   const skip = document.querySelector('#explorer-skip');
   skip.href = '#occupation-query';
   skip.textContent = 'Skip to occupation search';
+  const startingQuery = new URLSearchParams(location.hash.slice(1)).get('q');
+  if (startingQuery && startingQuery.trim().length >= 2 && startingQuery.length <= 80) {
+    query.value = startingQuery;
+    form.requestSubmit();
+  }
 })();

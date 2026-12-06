@@ -3,6 +3,30 @@
 (() => {
   const { catalog, presets, skillLabels, compareCareers, evaluateCareer, careerMatchesGoal, trainingUrl, nextSteps, assessPosting } = WorkforcePlanner;
   const form = document.querySelector('#preferences');
+  const quickForm = document.querySelector('#quick-occupation');
+  const occupationFocus = document.querySelector('#occupation-focus');
+  const startingParams = new URLSearchParams(location.hash.slice(1));
+  let occupation = (startingParams.get('occupation') || '').trim().slice(0, 80);
+  let postingKeyword = (startingParams.get('keyword') || '').trim().slice(0, 60);
+  quickForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const title = quickForm.querySelector('input').value.trim();
+    if (title.length >= 2) location.assign('explore.html#' + new URLSearchParams({q:title}));
+  });
+  if (quickForm) quickForm.hidden = false;
+  if (occupation && occupationFocus) {
+    const clear = element('button', 'Clear occupation', 'secondary');
+    clear.type = 'button';
+    clear.addEventListener('click', () => {
+      occupation = '';
+      postingKeyword = '';
+      occupationFocus.hidden = true;
+      history.replaceState(null, '', '#planner');
+      showComparison();
+    });
+    occupationFocus.append(document.createTextNode('Job search focus: ' + occupation + '. Sample career comparisons use the choices below. '), clear);
+    occupationFocus.hidden = false;
+  }
   const results = document.querySelector('#results');
   const status = document.querySelector('#results-status');
   const download = document.querySelector('#download');
@@ -340,7 +364,7 @@
     };
     shortlist = compareCareers(comparedPreferences);
     actionSteps = nextSteps({
-      ...comparedPreferences, targetPay, zip: comparedZip,
+      ...comparedPreferences, targetPay, occupation, zip: comparedZip,
       availability: data.get('availability').trim(), urgent: data.has('urgent'),
       transit: data.has('transit'), benefits: data.has('benefits')
     });
@@ -353,7 +377,7 @@
     renderActionPlan(actionSteps);
     const publicSearch = actionSteps.flatMap(step => step.links)
       .find(item => item.label === 'Open CareerOneStop Job Finder');
-    liveKeyword.value = new URL(publicSearch.href).searchParams.get('keyword') || '';
+    liveKeyword.value = postingKeyword || (new URL(publicSearch.href).searchParams.get('keyword') || '').slice(0, 60);
     livePanel.hidden = false;
     resetLiveJobs();
     download.hidden = false;
@@ -434,10 +458,12 @@
   document.querySelector('#preferences-controls').disabled = false;
   showComparison(true);
   const occupationKeyword = new URLSearchParams(location.search).get('job');
-  if (occupationKeyword && occupationKeyword.length <= 60) {
+  if (occupation) livePanel.open = true;
+  if (!occupation && occupationKeyword && occupationKeyword.length <= 60) {
     liveKeyword.value = occupationKeyword;
     livePanel.open = true;
   }
   document.querySelector('#interactive-planner').hidden = false;
   document.querySelector('#static-planner').hidden = true;
+  if (occupation) document.querySelector('#planner').focus();
 })();

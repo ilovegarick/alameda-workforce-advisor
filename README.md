@@ -6,6 +6,10 @@ An independent CSE 642 student project for exploring career options, comparing j
 
 Download and extract the complete ZIP, then open `index.html` in a browser. Keep the files together. Career exploration and shortlist export work offline. Live job listings and external referral links need internet access. The app requires no installation, Node server, API key, or account.
 
+## Start with work, a credential, or skills
+
+Search for a job title or credential such as Class A CDL. Pick a matching occupation and choose whether you want similar work, related occupations, or training. CDL and selected trade profiles distinguish entering a field from building on experience. You can carry the selected occupation into the job plan, or browse sample career paths by skills from paid work, caregiving, volunteering, or self-employment.
+
 ## Career comparison
 
 The starting form includes software development, QA, program or project management, and IT support. Compare sample paths across the five largest sectors in the county’s 2024 jobs chart, plus construction and logistics. Use the full occupation catalog for any specific title. [Alameda County proposed budget, local economy chart](https://budget.alamedacountyca.gov/Content/pdf/FY25-26/Proposed%20Budget%20Ver%206.10.25%20with%20blank%20pages%20with%20letter%20344pm%20%28links%20fixed%29%20Revised%20at%204_59%20pm.pdf#page=26)

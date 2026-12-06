@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alameda County Workforce Advisor | Career Path Planner</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="planner.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=3">
+<script defer src="planner.js?v=3"></script>
 <script defer src="employer-feeds.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <a class="skip-link" href="#planner">Skip to planner</a>
@@ -21,14 +21,18 @@
       <h1>Find your next<br>career path.</h1>
       <p>Built for Alameda County, California. The job search also covers selected nearby East Bay cities in Contra Costa County. The O*NET occupation catalog covers the United States.</p>
       <p>Independent student project.</p>
-      <p><a class="explorer-link" href="explore.html">Search the full occupation catalog ↗</a></p>
-      <p>Explore six East Bay career profiles, then find local job and training resources for your next step in California.</p>
+      <form id="quick-occupation" action="explore.html" hidden>
+        <label for="quick-title">What work or credential do you want to build on?</label>
+        <input id="quick-title" type="text" placeholder="Software QA, Class A CDL, or carpenter" minlength="2" maxlength="80" required autocomplete="off">
+        <button type="submit">Explore this work</button>
+      </form>
+      <p><a class="explorer-link" href="#planner">Start with skills or browse industries</a> · <a class="explorer-link" href="explore.html">Open the full occupation catalog</a></p>
       <div class="hero-motif" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </section>
   <section class="shell spanish-help" id="spanish-help" lang="es" aria-labelledby="spanish-heading">
     <h2 id="spanish-heading">Ayuda para buscar trabajo en español</h2>
-    <p>El planificador está en inglés. Si puede usar un teléfono, llame gratis al <a href="tel:+18778725627">1-877-872-5627</a> y diga: «Necesito ayuda en español para encontrar trabajo o capacitación cerca de mi código postal». Pida el número de su centro de empleo local. En el condado de Imperial puede llamar a la oficina local al <a href="tel:+14422654963">442-265-4963</a> y pedir atención en español.</p>
+    <p>El planificador está en inglés. Si puede usar un teléfono, llame gratis al <a href="tel:+18778725627">1-877-872-5627</a> y diga: «Necesito ayuda en español para encontrar trabajo o capacitación cerca de mi código postal». Pida el número de su centro de empleo local. Puede empezar con el nombre de un puesto o una credencial, o explorar por habilidades. <a href="https://acwdb.org/job-seekers/">Busque un centro de empleo del condado de Alameda</a>.</p>
     <p><a href="https://www.careeronestop.org/Site/language-assistance.aspx">Asistencia lingüística de CareerOneStop</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing/">Directorio de oficinas locales de California</a></p>
   </section>
   <div id="planner" tabindex="-1">
@@ -91,7 +95,8 @@
   </section>
   <section class="shell workspace" id="interactive-planner" aria-label="Career planner" hidden>
     <form id="preferences" class="panel">
-      <h2>Your starting point</h2>
+      <h2>Compare sample career paths</h2>
+      <p id="occupation-focus" hidden></p>
       <p>Start with your recent work or choose the skills you use. For any specific job title, <a href="explore.html">search the full occupation catalog</a>.</p>
       <fieldset id="preferences-controls" disabled>
         <label for="background">Recent work</label>
@@ -103,6 +108,9 @@
           <option value="it">IT support or systems</option>
           <option value="trades">Construction, trades or manufacturing</option>
           <option value="healthcare">Healthcare</option>
+          <option value="care">Family caregiving or unpaid care</option>
+          <option value="community">Community or volunteer work</option>
+          <option value="selfEmployed">Self-employment or informal work</option>
           <option value="retail">Retail or customer service</option>
           <option value="office">Office or administration</option>
           <option value="warehouse">Warehouse or fulfillment</option>
@@ -111,6 +119,7 @@
         </select>
         <fieldset class="group">
           <legend>Skills you can bring</legend>
+          <p class="hint">Choose tasks you’ve actually done in paid work, at home, at school, or in your community.</p>
           <div id="skill-options" class="options"></div>
         </fieldset>
         <label for="goal">Work goal</label>
@@ -136,6 +145,7 @@
             <label><input id="benefits" name="benefits" type="checkbox"> Include guidance on training while receiving unemployment</label>
           </div>
         </fieldset>
+        <p class="hint">For childcare, accessibility, or fair-chance employment support, <a href="https://acwdb.org/job-seekers/">ask an Alameda County career center about local resources</a>.</p>
         </details>
         <label for="zip">ZIP code for training</label>
         <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" value="94612" required>

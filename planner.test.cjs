@@ -94,3 +94,13 @@ test('county comparison covers five leading sectors and technical transitions', 
 });
 
 
+test('occupation intent keeps the chosen title in the job plan', () => {
+  const [step] = nextSteps({zip:'94612', occupation:'Carpenter'});
+  assert.match(step.text, /Search for Carpenter near 94612/);
+  assert.equal(new URL(step.links[0].href).searchParams.get('keyword'), 'Carpenter');
+});
+test('care, community, and self-employed work have optional skill starting points', () => {
+  assert.ok(presets.care.includes('scheduling'));
+  assert.ok(presets.community.includes('coordination'));
+  assert.ok(presets.selfEmployed.includes('records'));
+});

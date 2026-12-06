@@ -6,8 +6,8 @@
 <title>Explore occupations | Workforce Advisor</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="occupation-data.js"></script>
-<script defer src="occupation-explorer.js"></script>
-<script defer src="explore.js"></script>
+<script defer src="occupation-explorer.js?v=3"></script>
+<script defer src="explore.js?v=3"></script>
 </head>
 <body>
 <a id="explorer-skip" class="skip-link" href="#static-explorer">Skip to occupation resources</a>
@@ -41,9 +41,9 @@
 <div class="shell workspace" id="interactive-explorer" hidden>
   <div class="panel">
     <form id="occupation-search">
-      <label for="occupation-query">Job title or occupation</label>
+      <label for="occupation-query">Job title or credential</label>
       <input id="occupation-query" name="q" type="text" minlength="2" maxlength="80" placeholder="Example: software engineer" required autocomplete="off">
-      <p class="hint">Enter a job title only. Leave out names and personal details.</p>
+      <p class="hint">Try a title or credential such as Class A CDL. Leave out names, license numbers, and other personal details.</p>
       <button type="submit">Search occupations</button>
     </form>
     <section class="local-help">

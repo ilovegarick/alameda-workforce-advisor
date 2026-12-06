@@ -164,3 +164,7 @@ button:disabled { cursor: default; opacity: .62; }
 .worksheet-option label { font-weight: 700; margin-top: .55rem; }
 .worksheet-option input[type="url"], .worksheet-option textarea { width: 100%; min-height: 44px; border: 1px solid #899c9b; border-radius: .45rem; padding: .45rem .58rem; font: inherit; }
 .worksheet-option textarea { resize: vertical; }
+
+#quick-occupation { max-width: 30rem; margin-block: 1rem; }
+#quick-occupation label { margin-bottom: .35rem; font-weight: 700; }
+#quick-occupation button { margin-top: .55rem; }
