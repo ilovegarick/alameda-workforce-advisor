@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore occupations | Workforce Advisor</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="occupation-data.js"></script>
+<script defer src="occupation-explorer.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<a id="explorer-skip" class="skip-link" href="#static-explorer">Skip to occupation resources</a>
+<header class="masthead"><div class="shell masthead-inner">
+  <a class="brand" href="index.html">Workforce Advisor</a>
+  <nav aria-label="Planner and help"><a href="index.html#spanish-help" lang="es">Ayuda en español</a> <a href="index.html">Back to planner</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="shell hero-inner">
+  <p class="market">Career exploration</p>
+  <h1>Start with any job title.</h1>
+  <p>Look up a job you’ve done or one you’re curious about. See which other occupations are related and what you can verify before taking the next step.</p>
+</div></section>
+<section id="static-explorer" class="shell static-browser" aria-labelledby="static-explorer-title">
+  <h2 id="static-explorer-title">Occupation research</h2>
+  <p>Use O*NET OnLine to search by a job title you’ve held or a career you want to explore. Then come back to compare promising paths and verify the requirements.</p>
+  <ul>
+    <li><a href="https://www.onetonline.org/">Search O*NET OnLine</a> for occupation descriptions, alternate titles, and related work</li>
+    <li><a href="index.html#planner">Filter the career cards by industry</a> or <a href="worksheet.html">compare two options in the worksheet</a></li>
+    <li><a href="https://www.dir.ca.gov/databases/das/aigstart.asp">Find a registered California apprenticeship program</a> and ask the sponsor about intake</li>
+    <li><a href="https://www.caljobs.ca.gov/">Search actual openings on CalJOBS</a></li>
+  </ul>
+  <h3>Get local help</h3>
+  <ul>
+    <li><a href="https://www.oaklandca.gov/Government/Boards-Commissions/Workforce-Development-Board">City of Oakland workforce services</a></li>
+    <li><a href="https://acwdb.org/job-seekers/">Alameda County career centers outside Oakland</a></li>
+    <li><a href="https://edd.ca.gov/en/Office_Locator/">Find a California job center in another area</a></li>
+    <li><a href="https://edd.ca.gov/en/jobs_and_training/rapid-response-services-for-business/Layoff_Services/">Find EDD layoff help</a></li>
+  </ul>
+</section>
+<div class="shell workspace" id="interactive-explorer" hidden>
+  <div class="panel">
+    <form id="occupation-search">
+      <label for="occupation-query">Job title or occupation</label>
+      <input id="occupation-query" name="q" type="text" minlength="2" maxlength="80" placeholder="Example: software engineer" required autocomplete="off">
+      <p class="hint">Enter a job title only. Leave out names and personal details.</p>
+      <button type="submit">Search occupations</button>
+    </form>
+    <section class="local-help">
+      <h2>Get local help</h2>
+      <label for="service-area">Where do you live?</label>
+      <select id="service-area">
+        <option value="">Outside Alameda County or unsure</option>
+        <option value="oakland">City of Oakland</option>
+        <option value="alameda">Alameda County outside Oakland</option>
+      </select>
+      <p><a id="local-office" href="https://edd.ca.gov/en/Office_Locator/">Find your California job center</a></p>
+      <p><a href="https://edd.ca.gov/en/jobs_and_training/rapid-response-services-for-business/Layoff_Services/">Explore EDD layoff assistance</a></p>
+      <p class="hint">Service area changes this referral only. It does not change occupation results.</p>
+    </section>
+  </div>
+  <section aria-labelledby="match-heading" id="matches">
+    <h2 id="match-heading">Occupation matches</h2>
+    <p id="occupation-status" role="status">Enter a title to search.</p>
+    <ul id="occupation-results" class="occupation-results"></ul>
+    <section id="occupation-detail" class="panel" hidden aria-labelledby="selected-occupation"></section>
+  </section>
+</div>
+</main>
+<footer class="shell site-footer">
+  <p>Includes information from the <a href="https://www.onetcenter.org/database.html">O*NET 31.0 Database</a> by the U.S. Department of Labor, Employment and Training Administration. Used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The pilot indexes selected O*NET fields, adds local title aliases, and adds California pathway guidance. O*NET® is a trademark of USDOL/ETA.</p>
+</footer>
+</body>
+</html>

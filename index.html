@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alameda County Workforce Advisor | Career Path Planner</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="planner.js"></script>
+<script defer src="employer-feeds.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#planner">Skip to planner</a>
+<header class="masthead">
+  <div class="shell masthead-inner"><a class="brand" href="./index.html"><span aria-hidden="true" class="brand-mark">↗</span> Workforce Advisor</a><nav aria-label="Help and sources"><a href="#spanish-help" lang="es">Ayuda en español</a> <a href="#sources">Data sources</a></nav></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="shell hero-inner">
+      <p class="market">Alameda County, California</p>
+      <h1>Find your next<br>career path.</h1>
+      <p>Built for Alameda County, California. The job search also covers selected nearby East Bay cities in Contra Costa County. The O*NET occupation catalog covers the United States.</p>
+      <p>Independent student project.</p>
+      <p><a class="explorer-link" href="explore.html">Search the full occupation catalog ↗</a></p>
+      <p>Explore six East Bay career profiles, then find local job and training resources for your next step in California.</p>
+      <div class="hero-motif" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+  <section class="shell spanish-help" id="spanish-help" lang="es" aria-labelledby="spanish-heading">
+    <h2 id="spanish-heading">Ayuda para buscar trabajo en español</h2>
+    <p>El planificador está en inglés. Si puede usar un teléfono, llame gratis al <a href="tel:+18778725627">1-877-872-5627</a> y diga: «Necesito ayuda en español para encontrar trabajo o capacitación cerca de mi código postal». Pida el número de su centro de empleo local. En el condado de Imperial puede llamar a la oficina local al <a href="tel:+14422654963">442-265-4963</a> y pedir atención en español.</p>
+    <p><a href="https://www.careeronestop.org/Site/language-assistance.aspx">Asistencia lingüística de CareerOneStop</a> · <a href="https://edd.ca.gov/en/jobs_and_training/Local_Area_Listing/">Directorio de oficinas locales de California</a></p>
+  </section>
+  <div id="planner" tabindex="-1">
+  <section id="static-planner" class="shell static-browser" aria-labelledby="static-browser-title">
+    <h2 id="static-browser-title">Browse career paths</h2>
+    <p id="unavailable">Filter by industry and open a career for next steps. This view works without scripts.</p>
+    <label for="static-industry">Industry</label>
+    <p class="static-unfiltered">Your browser lists all career paths below.</p>
+    <select id="static-industry">
+      <option value="">All industries</option>
+      <option value="technology">Technology and IT</option>
+      <option value="trades">Construction and trades</option>
+      <option value="logistics">Logistics and transportation</option>
+      <option value="healthcare">Healthcare</option>
+      <option value="manufacturing">Manufacturing</option>
+    </select>
+    <div class="static-panels">
+      <details class="static-path" data-sector="technology">
+        <summary>Software developer</summary>
+        <p>Build and maintain software. Compare an opening’s required languages, release responsibilities, and starting pay with your experience.</p>
+        <ul><li><a href="https://www.onetonline.org/link/summary/15-1252.00">Software Developers on O*NET</a></li><li><a href="https://www.caljobs.ca.gov/">Search California jobs on CalJOBS</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="technology">
+        <summary>Software QA tester</summary>
+        <p>Design tests, reproduce problems, and report defects. Ask whether a role expects manual testing, automation, or both.</p>
+        <ul><li><a href="https://www.onetonline.org/link/summary/15-1253.00">Software QA Analysts and Testers on O*NET</a></li><li><a href="https://www.caljobs.ca.gov/">Search California jobs on CalJOBS</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="trades">
+        <summary>Electrician</summary>
+        <p>Find a program for the type of electrical work you want. Ask the sponsor about the next application window and confirm which California registration or certification applies.</p>
+        <ul><li><a href="https://www.dir.ca.gov/databases/das/aigstart.asp">Find a registered apprenticeship</a></li><li><a href="https://www.dir.ca.gov/dlse/ECU/ECU_FAQ.htm">Check electrician certification</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="trades">
+        <summary>Carpenter</summary>
+        <p>Search for a registered carpentry apprenticeship. Ask about intake dates, required documents, class hours, and where apprentices are sent to work.</p>
+        <ul><li><a href="https://www.dir.ca.gov/databases/das/aigstart.asp">Search carpentry apprenticeships</a></li><li><a href="https://www.onetonline.org/link/summary/47-2031.00">Carpenters on O*NET</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="trades">
+        <summary>Fire sprinkler fitter</summary>
+        <p>Search for a fire sprinkler fitter apprenticeship and verify the registration or certification rules for the work you want.</p>
+        <ul><li><a href="https://www.dir.ca.gov/databases/das/aigstart.asp">Search fire sprinkler fitter apprenticeships</a></li><li><a href="https://osfm.fire.ca.gov/what-we-do/fire-engineering-and-investigations/automatic-fire-extinguishing-systems">Check State Fire Marshal guidance</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="logistics">
+        <summary>Class A truck driver</summary>
+        <p>Already licensed? Check endorsements, dispatch hours, home time, and the advertised pay. Need Class A? Review DMV requirements and verify the training provider before paying.</p>
+        <ul><li><a href="https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/commercial-driver-licenses-cdl/">California DMV commercial licenses</a></li><li><a href="https://tpr.fmcsa.dot.gov/search">Check the federal Training Provider Registry</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="healthcare">
+        <summary>Medical assistant</summary>
+        <p>Compare clinical and administrative duties. Ask a training provider about supervised placement, prerequisites, and total cost.</p>
+        <ul><li><a href="https://www.onetonline.org/link/summary/31-9092.00">Medical Assistants on O*NET</a></li><li><a href="https://edd.ca.gov/en/jobs_and_training/eligible_training_provider_list/">Check California ETPL</a></li></ul>
+      </details>
+      <details class="static-path" data-sector="manufacturing">
+        <summary>Production planning clerk</summary>
+        <p>Coordinate production schedules and materials. Check which inventory software and shift schedules the employer uses.</p>
+        <ul><li><a href="https://www.onetonline.org/link/summary/43-5061.00">Production Planning Clerks on O*NET</a></li><li><a href="https://www.caljobs.ca.gov/">Search California jobs on CalJOBS</a></li></ul>
+      </details>
+    </div>
+    <p class="static-links"><a href="explore.html">More occupation resources</a><a href="worksheet.html">Open the comparison worksheet</a><a href="https://www.caljobs.ca.gov/">Search current openings on CalJOBS</a><a href="https://edd.ca.gov/en/jobs_and_training/eligible_training_provider_list/">Verify an exact program on California ETPL</a></p>
+  </section>
+  <section class="shell workspace" id="interactive-planner" aria-label="Career planner" hidden>
+    <form id="preferences" class="panel">
+      <h2>Your starting point</h2>
+      <fieldset id="preferences-controls" disabled>
+        <label for="background">Recent work</label>
+        <select id="background" name="background">
+          <option value="retail">Retail or customer service</option>
+          <option value="office">Office or administration</option>
+          <option value="warehouse">Warehouse or fulfillment</option>
+          <option value="hospitality">Hospitality or food service</option>
+          <option value="other">Other or entering the workforce</option>
+        </select>
+        <fieldset class="group">
+          <legend>Skills you can bring</legend>
+          <div id="skill-options" class="options"></div>
+        </fieldset>
+        <label for="goal">Work goal</label>
+        <select id="goal" name="goal">
+          <option value="">Explore the catalog</option>
+          <option value="retail">Paid retail work</option>
+          <option value="office">Office work</option>
+          <option value="dispatch">Dispatch jobs</option>
+          <option value="welding">Welding training</option>
+        </select>
+        <label for="availability">Work hours you can accept <span class="hint">(optional)</span></label>
+        <input id="availability" name="availability" type="text" maxlength="60" placeholder="Example: weekdays 9 a.m. to 2 p.m.">
+        <fieldset class="group">
+          <legend>What your plan needs to account for</legend>
+          <div class="options stacked">
+            <label><input id="urgent" name="urgent" type="checkbox"> Paid work within two weeks</label>
+            <label><input id="transit" name="transit" type="checkbox"> I travel by bus or transit</label>
+            <label><input id="seated" name="seated" type="checkbox"> I need mostly seated work</label>
+            <label><input id="benefits" name="benefits" type="checkbox"> Include guidance on training while receiving unemployment</label>
+          </div>
+        </fieldset>
+        <label for="zip">ZIP code for training</label>
+        <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" value="94612" required>
+        <fieldset class="group">
+          <legend>Industries to compare</legend>
+          <p class="hint">Leave all unchecked to compare across industries.</p>
+          <div class="options">
+            <label><input type="checkbox" name="industry" value="Healthcare"> Healthcare</label>
+            <label><input type="checkbox" name="industry" value="Logistics"> Logistics</label>
+            <label><input type="checkbox" name="industry" value="Manufacturing"> Manufacturing</label>
+          </div>
+        </fieldset>
+        <label for="prep">Time for training</label>
+        <select id="prep" name="prep">
+          <option value="0">Prefer to learn on the job</option>
+          <option value="1" selected>Open to short training</option>
+          <option value="2">Open to a formal program</option>
+        </select>
+        <label for="pay">Target hourly pay <span class="hint">(optional)</span></label>
+        <div class="money"><span aria-hidden="true">$</span><input id="pay" name="pay" type="number" min="1" max="999" step="0.01" inputmode="decimal" placeholder="28.00"></div>
+        <label class="benchmark"><input id="benchmark" name="benchmark" type="checkbox"> Compare target with the historical Bay Area median</label>
+        <div class="form-actions"><button type="submit">Compare careers <span aria-hidden="true">↗</span></button><button class="secondary" type="button" id="reset-preferences">Reset</button></div>
+      </fieldset>
+    </form>
+    <section class="comparison" aria-labelledby="paths-heading">
+      <div class="section-head">
+        <div><h2 id="paths-heading" tabindex="-1">Career paths</h2><p id="results-status" role="status"></p></div>
+        <button type="button" id="download" class="secondary" hidden>Download shortlist</button>
+      </div>
+      <section id="saved-paths" class="saved-paths" aria-labelledby="saved-heading" hidden>
+        <h3 id="saved-heading">Saved paths</h3>
+        <ul id="saved-list"></ul>
+      </section>
+      <section id="action-plan" aria-labelledby="action-heading" hidden></section>
+      <details class="posting-check" id="live-jobs" hidden>
+        <summary>Search current job listings</summary>
+        <p id="job-source-note">Search postings with named East Bay locations from the pilot employers below. Your ZIP and keywords stay in your browser.</p>
+        <form id="live-jobs-form" aria-describedby="job-source-note">
+          <div id="job-sector-control">
+            <label for="job-sector">Employer sector</label>
+            <select id="job-sector"><option value="">All sectors</option><option>Healthcare</option><option>Logistics</option><option>Manufacturing</option><option>Technology</option><option>IT</option></select>
+          </div>
+          <label for="live-keyword">Job title or keyword</label>
+          <input id="live-keyword" type="text" maxlength="60" autocomplete="off" placeholder="Leave blank to browse">
+
+          <button id="live-search" type="submit">Search live jobs</button>
+        </form>
+        <p id="live-status" role="status"></p>
+        <p><a href="https://www.caljobs.ca.gov/">Search more openings on CalJOBS</a></p>
+        <ul id="live-results" aria-label="Job listings"></ul>
+      </details>
+      <details class="posting-check" id="posting-check" hidden>
+        <summary>Compare up to three job postings</summary>
+        <p>Paste public links and enter the starting hourly rate shown by the employer. Leave pay blank if it is unclear. Check that the posting is active and confirm hours, travel, and duties before applying.</p>
+        <p id="posting-target"></p>
+        <div id="posting-rows"></div>
+      </details>
+      <p class="wage-note">Card wages are May 2023 San Francisco–Oakland–Hayward medians across experience levels. They are neither local to other ZIP codes nor starting offers.</p>
+      <div id="results" class="cards"></div>
+      <section class="funding" aria-labelledby="funding-title">
+        <h3 id="funding-title">Explore WIOA training funding</h3>
+        <p>In CalJOBS, look up the exact program and provider on California’s Eligible Training Provider List. For funding approval, speak with a career center.</p>
+        <a href="https://edd.ca.gov/en/jobs_and_training/eligible_training_provider_list/">Check California ETPL in CalJOBS ↗</a>
+        <a href="https://edd.ca.gov/en/Office_Locator/">Find a California job center ↗</a>
+        <a href="https://acwdb.org/job-seekers/">Alameda County career centers outside Oakland ↗</a>
+        <a href="https://www.oaklandca.gov/Government/Boards-Commissions/Workforce-Development-Board">City of Oakland workforce services ↗</a>
+      </section>
+    </section>
+  </section>
+  </div>
+</main>
+<footer id="sources" class="shell site-footer">
+  <details>
+    <summary>Pilot employers and job coverage</summary>
+    <p>This pilot reads public Greenhouse and Lever job boards from 15 selected employers. Openings vary by location and date. Employers are listed as sources and their inclusion implies no partnership or endorsement.</p>
+    <ul>
+          <li><strong>Healthcare</strong> — <a href="https://job-boards.greenhouse.io/onemedical">One Medical</a>, <a href="https://jobs.lever.co/lifestance">LifeStance Health</a>, <a href="https://jobs.lever.co/includedhealth">Included Health</a></li>
+          <li><strong>Logistics</strong> — <a href="https://job-boards.greenhouse.io/doordashusa">DoorDash</a>, <a href="https://job-boards.greenhouse.io/flexport">Flexport</a>, <a href="https://job-boards.greenhouse.io/weee">Weee!</a></li>
+          <li><strong>Manufacturing</strong> — <a href="https://job-boards.greenhouse.io/silananotechnologies">Sila</a>, <a href="https://job-boards.greenhouse.io/fictiv">Fictiv</a>, <a href="https://job-boards.greenhouse.io/lucidmotors">Lucid Motors</a></li>
+          <li><strong>Technology</strong> — <a href="https://job-boards.greenhouse.io/fivetran">Fivetran</a>, <a href="https://job-boards.greenhouse.io/databricks">Databricks</a>, <a href="https://job-boards.greenhouse.io/nuro">Nuro</a></li>
+          <li><strong>IT</strong> — <a href="https://job-boards.greenhouse.io/sonic">Sonic</a>, <a href="https://job-boards.greenhouse.io/okta">Okta</a>, <a href="https://job-boards.greenhouse.io/cloudflare">Cloudflare</a></li>
+    </ul>
+  </details>
+  <h2>Data sources</h2>
+  <p>Occupation summaries draw on <a href="https://www.onetonline.org/">O*NET OnLine</a>. Wages are from <a href="https://www.bls.gov/oes/2023/may/oes_41860.htm">BLS May 2023 estimates for San Francisco–Oakland–Hayward</a>. Training searches open <a href="https://www.careeronestop.org/Toolkit/Training/find-local-training.aspx">CareerOneStop</a>. Your worksheet stays in page memory. Opening a CareerOneStop search shares its search term and ZIP with CareerOneStop. Selected-employer searches filter public feeds on this page. Your availability, work requirements, and posting notes stay on this page unless you download the plan.</p>
+</footer>
+</body>
+</html>
