@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="styles.css?v=5">
 <script defer src="occupation-data.js"></script>
 <script defer src="occupation-explorer.js?v=4"></script>
-<script defer src="explore.js?v=5"></script>
+<script defer src="explore.js?v=6"></script>
 </head>
 <body>
 <a id="explorer-skip" class="skip-link" href="#static-explorer">Skip to occupation resources</a>
 <header class="masthead"><div class="shell masthead-inner">
   <a class="brand" href="index.html">Workforce Advisor</a>
-  <nav aria-label="Planner and help"><a href="index.html#spanish-help" lang="es">Ayuda en español</a> <a href="index.html">Back to planner</a></nav>
+  <nav aria-label="Planner and help"><a id="explorer-language" href="explore.html#lang=es" lang="es">Español</a> <a id="explorer-home" href="index.html">Back to planner</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="shell hero-inner">
@@ -46,18 +46,18 @@
       <p class="hint">Try a title or credential such as Class A CDL. Leave out names, license numbers, and other personal details.</p>
       <button type="submit">Search occupations</button>
     </form>
-    <section class="local-help">
-      <h2>Get local help</h2>
+    <div id="referral-home"><section id="local-referral" class="local-help" aria-labelledby="referral-heading">
+      <h2 id="referral-heading">Talk to a local career counselor</h2>
       <label for="service-area">Where do you live?</label>
       <select id="service-area">
-        <option value="">Outside Alameda County or unsure</option>
+        <option value="">Not sure or outside Alameda County</option>
         <option value="oakland">City of Oakland</option>
         <option value="alameda">Alameda County outside Oakland</option>
       </select>
       <p><a id="local-office" href="https://edd.ca.gov/en/Office_Locator/">Find your California job center</a></p>
-      <p><a href="https://edd.ca.gov/en/jobs_and_training/rapid-response-services-for-business/Layoff_Services/">Explore EDD layoff assistance</a></p>
-      <p class="hint">Service area changes this referral only. It does not change occupation results.</p>
-    </section>
+      <p><a id="layoff-help" href="https://edd.ca.gov/en/jobs_and_training/rapid-response-services-for-business/Layoff_Services/">Explore EDD layoff assistance</a></p>
+      <p id="referral-note" class="hint">Choose where you live for a referral. The job search uses the ZIP you enter separately.</p>
+    </section></div>
   </div>
   <section aria-labelledby="match-heading" id="matches">
     <h2 id="match-heading">Occupation matches</h2>
