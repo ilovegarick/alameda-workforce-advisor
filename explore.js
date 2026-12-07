@@ -8,6 +8,7 @@
   const detail = document.querySelector('#occupation-detail');
   const area = document.querySelector('#service-area');
   const office = document.querySelector('#local-office');
+  let searchZip = '94612';
 
   function el(tag,text) {
     const node = document.createElement(tag);
@@ -19,51 +20,65 @@
     node.href = url;
     return node;
   }
-  function showRole(role) {
+  function showRole(role, searchPhrase) {
     const title = el('h2',role.title);
     title.id = 'selected-occupation';
     title.tabIndex = -1;
-    const actions = el('ul');
-    const jobs = el('li');
-    const focus = new URLSearchParams({occupation:role.title, keyword:role.jobKeyword.slice(0,60)});
-    jobs.append(link('Use this occupation in my job plan','index.html#' + focus));
-    const wider = el('li');
-    wider.append(link('Search California openings on CalJOBS','https://www.caljobs.ca.gov/'));
-    const profile = el('li');
-    profile.append(link('View the O*NET profile','https://www.onetonline.org/link/summary/' + role.code));
-    actions.append(jobs,wider,profile);
-
-    const sections = [title,el('p',role.description)];
-    const intentLabel = el('label','What do you want to do next?');
-    intentLabel.htmlFor = 'career-intent';
-    const intent = el('select');
-    intent.id = 'career-intent';
-    for (const [value,text] of [
-      ['same','Find similar work'], ['related','Use my skills in a different role'],
-      ['training','Explore training for this work']
-    ]) {
-      const option = el('option',text);
-      option.value = value;
-      intent.append(option);
+    const jobs = el('form');
+    jobs.className = 'occupation-job-search';
+    jobs.action = 'https://www.careeronestop.org/Toolkit/Jobs/find-jobs-results.aspx';
+    jobs.method = 'get';
+    jobs.target = '_blank';
+    jobs.rel = 'noopener noreferrer';
+    function searchField(labelText, name, value) {
+      const label = el('label',labelText);
+      const input = el('input');
+      input.type = 'text';
+      input.name = name;
+      input.value = value;
+      input.required = true;
+      label.append(input);
+      return {label,input};
     }
-    const samePanel = el('section');
-    const relatedPanel = el('section');
-    const trainingPanel = el('section');
-    samePanel.append(el('h3','Look for work in this occupation'),actions);
-    const updateIntent = () => {
-      samePanel.hidden = intent.value !== 'same';
-      relatedPanel.hidden = intent.value !== 'related';
-      trainingPanel.hidden = intent.value !== 'training';
-    };
-    intent.addEventListener('change',updateIntent);
-    sections.push(intentLabel,intent,samePanel,relatedPanel,trainingPanel);
+    const defaultKeyword = /, All Other$/i.test(role.title) ? searchPhrase : role.jobKeyword;
+    const keyword = searchField('Job title or keyword','keyword',defaultKeyword.slice(0,80));
+    keyword.input.maxLength = 80;
+    const zip = searchField('ZIP code','location',searchZip);
+    zip.input.inputMode = 'numeric';
+    zip.input.autocomplete = 'postal-code';
+    zip.input.pattern = '[0-9]{5}';
+    zip.input.maxLength = 5;
+    const radius = el('input');
+    radius.type = 'hidden';
+    radius.name = 'radius';
+    radius.value = '25';
+    const find = el('button','Find jobs');
+    find.type = 'submit';
+    jobs.addEventListener('submit', event => {
+      keyword.input.value = keyword.input.value.trim();
+      if (!keyword.input.value) {
+        event.preventDefault();
+        keyword.input.reportValidity();
+      }
+    });
+    jobs.append(el('h3','Find jobs'),keyword.label,zip.label,radius,find,
+      el('p','CareerOneStop opens in a new tab and receives your search phrase and ZIP.'),
+      link('Search CalJOBS','https://www.caljobs.ca.gov/'));
+
+    const relatedPanel = el('details');
+    relatedPanel.append(el('summary','Explore related careers'));
+    const trainingPanel = el('details');
+    trainingPanel.append(el('summary','Explore training and credentials'));
+    const sections = [title,el('p',role.description),jobs,relatedPanel,trainingPanel,
+      link('View the O*NET profile','https://www.onetonline.org/link/summary/' + role.code),
+      link('Compare options in the worksheet','worksheet.html')];
     if (role.related.length) {
       const neighbors = el('ul');
       for (const item of role.related) {
         const row = el('li');
         const button = el('button',item.title);
         button.className = 'secondary';
-        button.addEventListener('click',()=>selectRole(item.code));
+        button.addEventListener('click',()=>selectRole(item.code,item.title));
         row.append(button);
         neighbors.append(row);
       }
@@ -71,7 +86,7 @@
         el('p','O*NET identifies similarities between occupations. Employers may require different credentials or experience.'),neighbors);
     }
     else relatedPanel.append(el('p','No related occupations are listed for this profile. Try another title or start with your skills.'),link('Compare paths by skill','index.html#planner'));
-    trainingPanel.append(el('h3','Prepare for this work'));
+    trainingPanel.append(link('Find local training on CareerOneStop','https://www.careeronestop.org/Toolkit/Training/find-local-training.aspx'));
     const pathCards = [];
     if (role.pathways.some(path=>path.stage)) {
       const label = el('label', 'Your Class A status');
@@ -86,11 +101,9 @@
       stage.addEventListener('change', () => {
         for (const card of pathCards) card.hidden = stage.value !== 'both' && card.dataset.stage !== stage.value;
       });
-      intent.value = 'training';
       trainingPanel.append(label,stage);
     }
     if (role.trade) {
-      intent.value = 'training';
       const label = el('label','Your experience in this trade');
       label.htmlFor = 'trade-stage';
       const stage = el('select');
@@ -105,8 +118,7 @@
       }
       const experienced = el('div');
       experienced.append(el('h4','Build on your trade experience'),
-        el('p','Compare journey-level and lead or foreperson postings. Check which credentials, logged hours, or supervisory experience each employer requires. Ask a sponsor about credit for prior experience if you are changing crafts.'),
-        link('Use this occupation in my job plan','index.html#' + focus));
+        el('p','Compare journey-level and lead or foreperson postings. Check which credentials, logged hours, or supervisory experience each employer requires. Ask a sponsor about credit for prior experience if you are changing crafts.'));
       const updateTrade = () => {
         experienced.hidden = stage.value === 'entry';
         for (const card of pathCards) card.hidden = stage.value === 'experienced';
@@ -134,14 +146,15 @@
       pathCards.push(card);
       trainingPanel.append(card);
     }
-    updateIntent();
     detail.replaceChildren(...sections);
     detail.hidden = false;
     title.focus();
   }
-  function selectRole(code) {
+  function selectRole(code, searchPhrase) {
+    const currentZip = detail.querySelector('[name=location]');
+    if (currentZip) searchZip = currentZip.value;
     const role = WorkforceOccupations.detail(code);
-    if (role) showRole(role);
+    if (role) showRole(role,searchPhrase);
     else status.textContent = 'That profile could not load. Try another occupation or use O*NET OnLine.';
   }
 
@@ -160,7 +173,7 @@
       const row = el('li');
       const button = el('button',role.title);
       button.className = 'secondary';
-      button.addEventListener('click',()=>selectRole(role.code));
+      button.addEventListener('click',()=>selectRole(role.code,value));
       row.append(button,el('span',' Matched “' + role.matchedTitle + '” · ' + role.matchType));
       results.append(row);
     }

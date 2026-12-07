@@ -168,3 +168,9 @@ button:disabled { cursor: default; opacity: .62; }
 #quick-occupation { max-width: 30rem; margin-block: 1rem; }
 #quick-occupation label { margin-bottom: .35rem; font-weight: 700; }
 #quick-occupation button { margin-top: .55rem; }
+
+.occupation-job-search { margin-block: 1rem; }
+.occupation-job-search label { display: block; margin-block: .65rem; max-width: 30rem; }
+.occupation-job-search p { margin-top: .45rem; }
+#occupation-detail details { margin-block: 1rem; }
+#occupation-detail > a { display: block; margin-block: .5rem; }

@@ -6,7 +6,8 @@
   const quickForm = document.querySelector('#quick-occupation');
   const occupationFocus = document.querySelector('#occupation-focus');
   const startingParams = new URLSearchParams(location.hash.slice(1));
-  let occupation = (startingParams.get('occupation') || '').trim().slice(0, 80);
+  const legacyKeyword = new URLSearchParams(location.search).get('job');
+  let occupation = (startingParams.get('occupation') || legacyKeyword || '').trim().slice(0, 80);
   let postingKeyword = (startingParams.get('keyword') || '').trim().slice(0, 60);
   if (occupation === 'Educational, Guidance, and Career Counselors and Advisors' &&
       (!postingKeyword || postingKeyword === occupation)) postingKeyword = 'career counselor';
@@ -23,8 +24,7 @@
       occupation = '';
       postingKeyword = '';
       occupationFocus.hidden = true;
-      history.replaceState(null, '', '#planner');
-      livePanel.open = false;
+      history.replaceState(null, '', location.pathname + '#planner');
       showComparison();
       heading.focus();
     });
@@ -35,15 +35,6 @@
   const status = document.querySelector('#results-status');
   const download = document.querySelector('#download');
   const actionPlan = document.querySelector('#action-plan');
-  const livePanel = document.querySelector('#live-jobs');
-  const liveForm = document.querySelector('#live-jobs-form');
-  const liveKeyword = document.querySelector('#live-keyword');
-  const jobSector = document.querySelector('#job-sector');
-  const liveButton = document.querySelector('#live-search');
-  const liveStatus = document.querySelector('#live-status');
-  const liveResults = document.querySelector('#live-results');
-  const searchEmployerBoards = typeof WorkforceEmployerFeeds === 'undefined' ? null : WorkforceEmployerFeeds.createEmployerSearch();
-  let liveRequest;
   const postingCheck = document.querySelector('#posting-check');
   const postingTarget = document.querySelector('#posting-target');
   const postingRows = document.querySelector('#posting-rows');
@@ -282,76 +273,6 @@
   }
   postingRows.addEventListener('input', refreshPostingCheck);
 
-  function resetLiveJobs() {
-    liveRequest?.abort();
-    liveRequest = undefined;
-    liveResults.replaceChildren();
-    liveButton.disabled = comparisonPending || !searchEmployerBoards;
-    liveStatus.textContent = !searchEmployerBoards ? 'Employer feeds are unavailable. Use CalJOBS or the public Job Finder.'
-      : comparisonPending ? 'Compare careers again to refresh the planner.' : '';
-  }
-
-  function showLiveJobs(jobs) {
-    liveResults.replaceChildren(...jobs.map(job => {
-      const item = element('li');
-      const source = link(job.title, job.url);
-      source.target = '_blank';
-      source.rel = 'noopener noreferrer';
-      const details = [job.company, job.sector, job.location, job.multiLocation && 'Listed in multiple locations', job.listedDate && 'Feed date: ' + job.listedDate].filter(Boolean);
-      const compare = element('button', 'Add posting to worksheet', 'secondary');
-      compare.type = 'button';
-      compare.addEventListener('click', () => {
-        const available = postings.find(row => [row.title, row.source, row.startingPay].every(input => !input.value.trim()));
-        if (!available) {
-          liveStatus.textContent = 'All three worksheet entries are in use. Clear an entry to add another.';
-          return;
-        }
-        available.title.value = job.title;
-        available.source.value = job.url;
-        available.reviewedSource = job.url;
-        postingCheck.open = true;
-        refreshPostingCheck();
-        available.startingPay.focus();
-      });
-      item.append(source, element('p', details.join(' · ')), element('p', 'Starting pay unconfirmed. Check the employer posting.'), compare);
-      return item;
-    }));
-  }
-
-  jobSector.addEventListener('change', resetLiveJobs);
-  liveKeyword.addEventListener('input', resetLiveJobs);
-
-  liveForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (comparisonPending || !searchEmployerBoards) return;
-    resetLiveJobs();
-    const request = new AbortController();
-    liveRequest = request;
-    liveButton.disabled = true;
-    liveStatus.textContent = 'Loading public employer listings…';
-    try {
-      const result = await searchEmployerBoards({keyword:liveKeyword.value.trim(), sector:jobSector.value});
-      if (request.signal.aborted || liveRequest !== request) return;
-      if (!result.feedsAvailable) {
-        liveStatus.textContent = 'Employer feeds are unavailable. Use CalJOBS or the public Job Finder.';
-        return;
-      }
-      showLiveJobs(result.jobs);
-      const coverage = result.feedsAvailable + ' of ' + result.feedsTotal + ' feeds available.';
-      liveStatus.textContent = result.jobs.length
-        ? 'Showing ' + result.jobs.length + ' of ' + result.matches + ' matching selected-employer postings. ' + coverage +
-          ' Feed checked ' + new Date(result.retrievedAt).toLocaleString() + '.'
-        : 'No matching East Bay postings in the available feeds. ' + coverage + ' Try another filter or use CalJOBS.';
-    } catch {
-      if (liveRequest === request) liveStatus.textContent = 'Employer feeds are unavailable. Use CalJOBS or the public Job Finder.';
-    } finally {
-      if (liveRequest === request) {
-        liveRequest = undefined;
-        liveButton.disabled = false;
-      }
-    }
-  });
-
   function showComparison(initial = false) {
     const data = new FormData(form);
     const payInput = form.elements.pay;
@@ -384,16 +305,11 @@
     download.disabled = false;
     results.replaceChildren(...shortlist.map(row => renderCard(row, comparedZip)));
     status.textContent = focused
-      ? 'Job search plan. Use CareerOneStop or CalJOBS for broader coverage. The employer pilot covers a limited set of companies.'
+      ? 'Job search plan. Search CareerOneStop or CalJOBS for current openings.'
       : shortlist.length
       ? (initial ? 'Starting example · ' : '') + shortlist.length + ' paths to explore'
       : 'No sample paths match these settings. Try fewer filters or search the full occupation catalog.';
     renderActionPlan(actionSteps);
-    const publicSearch = actionSteps.flatMap(step => step.links)
-      .find(item => item.label === 'Open CareerOneStop Job Finder');
-    liveKeyword.value = postingKeyword || (new URL(publicSearch.href).searchParams.get('keyword') || '').slice(0, 60);
-    livePanel.hidden = false;
-    resetLiveJobs();
     download.hidden = false;
     postingCheck.hidden = false;
     updateSavedPaths();
@@ -409,7 +325,6 @@
     if (comparisonPending) return;
     comparisonPending = true;
     download.disabled = true;
-    resetLiveJobs();
     status.textContent = occupation ? 'Inputs changed. Update your job plan to apply them.'
       : 'Inputs changed. Compare again to update your results and download a shortlist.';
     refreshPostingCheck();
@@ -471,12 +386,6 @@
   applyPreset();
   document.querySelector('#preferences-controls').disabled = false;
   showComparison(true);
-  const occupationKeyword = new URLSearchParams(location.search).get('job');
-  if (occupation) livePanel.open = true;
-  if (!occupation && occupationKeyword && occupationKeyword.length <= 60) {
-    liveKeyword.value = occupationKeyword;
-    livePanel.open = true;
-  }
   document.querySelector('#interactive-planner').hidden = false;
   document.querySelector('#static-planner').hidden = true;
   if (occupation) heading.focus();

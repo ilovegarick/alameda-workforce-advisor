@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alameda County Workforce Advisor | Career Path Planner</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script defer src="planner.js?v=4"></script>
-<script defer src="employer-feeds.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <a class="skip-link" href="#planner">Skip to planner</a>
@@ -19,7 +18,7 @@
     <div class="shell hero-inner">
       <p class="market">Alameda County, California</p>
       <h1>Find your next<br>career path.</h1>
-      <p>Built for Alameda County, California. The job search also covers selected nearby East Bay cities in Contra Costa County. The O*NET occupation catalog covers the United States.</p>
+      <p>Built for Alameda County, California. The O*NET occupation catalog covers the United States.</p>
       <p>Independent student project.</p>
       <form id="quick-occupation" action="explore.html" hidden>
         <label for="quick-title">What work or credential do you want to build on?</label>
@@ -188,23 +187,6 @@
         <ul id="saved-list"></ul>
       </section>
       <section id="action-plan" aria-labelledby="action-heading" hidden></section>
-      <details class="posting-check" id="live-jobs" hidden>
-        <summary>Search current job listings</summary>
-        <p id="job-source-note">Search postings with named East Bay locations from the pilot employers below. Your ZIP and keywords stay in your browser.</p>
-        <form id="live-jobs-form" aria-describedby="job-source-note">
-          <div id="job-sector-control">
-            <label for="job-sector">Employer sector</label>
-            <select id="job-sector"><option value="">All sectors</option><option>Healthcare</option><option>Logistics</option><option>Manufacturing</option><option>Technology</option><option>IT</option></select>
-          </div>
-          <label for="live-keyword">Job title or keyword</label>
-          <input id="live-keyword" type="text" maxlength="60" autocomplete="off" placeholder="Leave blank to browse">
-
-          <button id="live-search" type="submit">Search live jobs</button>
-        </form>
-        <p id="live-status" role="status"></p>
-        <p><a href="https://www.caljobs.ca.gov/">Search more openings on CalJOBS</a></p>
-        <ul id="live-results" aria-label="Job listings"></ul>
-      </details>
       <details class="posting-check" id="posting-check" hidden>
         <summary>Compare up to three job postings</summary>
         <p>Paste public links and enter the starting hourly rate shown by the employer. Leave pay blank if it is unclear. Check that the posting is active and confirm hours, travel, and duties before applying.</p>
@@ -226,19 +208,8 @@
   </div>
 </main>
 <footer id="sources" class="shell site-footer">
-  <details>
-    <summary>Pilot employers and job coverage</summary>
-    <p>This pilot reads public Greenhouse and Lever job boards from 15 selected employers. Openings vary by location and date. Employers are listed as sources and their inclusion implies no partnership or endorsement.</p>
-    <ul>
-          <li><strong>Healthcare</strong> — <a href="https://job-boards.greenhouse.io/onemedical">One Medical</a>, <a href="https://jobs.lever.co/lifestance">LifeStance Health</a>, <a href="https://jobs.lever.co/includedhealth">Included Health</a></li>
-          <li><strong>Logistics</strong> — <a href="https://job-boards.greenhouse.io/doordashusa">DoorDash</a>, <a href="https://job-boards.greenhouse.io/flexport">Flexport</a>, <a href="https://job-boards.greenhouse.io/weee">Weee!</a></li>
-          <li><strong>Manufacturing</strong> — <a href="https://job-boards.greenhouse.io/silananotechnologies">Sila</a>, <a href="https://job-boards.greenhouse.io/fictiv">Fictiv</a>, <a href="https://job-boards.greenhouse.io/lucidmotors">Lucid Motors</a></li>
-          <li><strong>Technology</strong> — <a href="https://job-boards.greenhouse.io/fivetran">Fivetran</a>, <a href="https://job-boards.greenhouse.io/databricks">Databricks</a>, <a href="https://job-boards.greenhouse.io/nuro">Nuro</a></li>
-          <li><strong>IT</strong> — <a href="https://job-boards.greenhouse.io/sonic">Sonic</a>, <a href="https://job-boards.greenhouse.io/okta">Okta</a>, <a href="https://job-boards.greenhouse.io/cloudflare">Cloudflare</a></li>
-    </ul>
-  </details>
   <h2>Data sources</h2>
-  <p>Occupation summaries draw on <a href="https://www.onetonline.org/">O*NET OnLine</a>. Wages are from <a href="https://www.bls.gov/oes/2023/may/oes_41860.htm">BLS May 2023 estimates for San Francisco–Oakland–Hayward</a>. Training searches open <a href="https://www.careeronestop.org/Toolkit/Training/find-local-training.aspx">CareerOneStop</a>. Your worksheet stays in page memory. Opening a CareerOneStop search shares its search term and ZIP with CareerOneStop. Selected-employer searches filter public feeds on this page. Your availability, work requirements, and posting notes stay on this page unless you download the plan.</p>
+  <p>Occupation summaries draw on <a href="https://www.onetonline.org/">O*NET OnLine</a>. Wages are from <a href="https://www.bls.gov/oes/2023/may/oes_41860.htm">BLS May 2023 estimates for San Francisco–Oakland–Hayward</a>. Training searches open <a href="https://www.careeronestop.org/Toolkit/Training/find-local-training.aspx">CareerOneStop</a>. Your worksheet stays in page memory. Opening a CareerOneStop search shares its search term and ZIP with CareerOneStop. Your availability, work requirements, and posting notes stay on this page unless you download the plan.</p>
 </footer>
 </body>
 </html>
