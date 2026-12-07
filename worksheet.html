@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Career comparison worksheet | Workforce Advisor</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="worksheet-print.css">
+<script defer src="worksheet.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#worksheet">Skip to worksheet</a>
@@ -14,7 +16,8 @@
 </div></header>
 <main id="worksheet" class="shell manual-worksheet" tabindex="-1">
   <h1>Compare two career or job options</h1>
-  <p>Write down what you’ve verified and what you still need to check. Use the original employer or training provider as your source. Copy your notes before leaving. This page does not save or send what you type.</p>
+  <p class="worksheet-instructions">Write down what you’ve verified and what you still need to check. Use the original employer or training provider as your source. Use Print / Save as PDF to keep your notes. This page does not save or send what you type.</p>
+  <button type="button" id="worksheet-print" hidden>Print / Save as PDF</button>
   <div class="worksheet-columns">
     <fieldset class="panel worksheet-option">
       <legend>Option 1</legend>

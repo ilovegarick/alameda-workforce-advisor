@@ -1,0 +1,23 @@
+.print-value { display: none; }
+#worksheet-print { margin-top: .8rem; }
+
+@media print {
+  #worksheet { width: 100%; padding: 0; }
+  #worksheet-print, #worksheet .static-links, .worksheet-instructions { display: none; }
+  #worksheet .worksheet-columns { display: block; }
+  #worksheet .worksheet-option {
+    display: block;
+    min-inline-size: 0;
+    margin: .7rem 0;
+    padding: .4rem .7rem .6rem;
+    border: 1px solid #aaa;
+    color: black;
+  }
+  #worksheet label, #worksheet legend { break-after: avoid; }
+  #worksheet.print-ready input, #worksheet.print-ready textarea { display: none; }
+  #worksheet.print-ready .print-value {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
