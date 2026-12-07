@@ -124,7 +124,7 @@ const WorkforcePlanner = (() => {
   };
   const resource = (label, href) => ({label, href});
 
-  function nextSteps({goal, zip, occupation = '', availability = '', urgent = false, transit = false, seated = false, benefits = false, targetPay = null}) {
+  function nextSteps({goal, zip, occupation = '', occupationKeyword = '', availability = '', urgent = false, transit = false, seated = false, benefits = false, targetPay = null}) {
     const steps = [];
     const center = resource('Find your local California job center', sources.office);
     const phone = resource('Call for employment or training help at 1-877-872-5627', sources.workforcePhone);
@@ -152,7 +152,7 @@ const WorkforcePlanner = (() => {
     }[goal] || '';
     const searchTerm = occupation || focus || (seated ? 'production planning clerk or office assistant' : 'a job title you want to pursue');
     const jobSearch = new URL(sources.jobSearch);
-    jobSearch.search = new URLSearchParams({keyword: occupation || (focus || seated ? searchTerm.split(' or ')[0] : ''), location: zip, radius: '25', curPage: '1'});
+    jobSearch.search = new URLSearchParams({keyword: occupationKeyword || occupation || (focus || seated ? searchTerm.split(' or ')[0] : ''), location: zip, radius: '25', curPage: '1'});
     const facts = [
       (urgent ? 'Look for paid shifts first. ' : '') + 'Search for ' + searchTerm + ' near ' + zip + '.',
       availability ? 'Ask the employer to confirm shifts within your stated availability (' + availability + ').' : '',

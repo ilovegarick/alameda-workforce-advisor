@@ -41,7 +41,7 @@ h2, h3, p { margin: 0; }
 h2 { font-size: 1.45rem; line-height: 1.17; }
 h3 { font-size: 1.23rem; line-height: 1.2; }
 fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
-#preferences-controls > label, legend { display: block; margin-top: 1rem; font-weight: 700; }
+#preferences-controls > label, .sample-inputs > label, legend { display: block; margin-top: 1rem; font-weight: 700; }
 label { display: block; }
 select, input[type="text"], input[type="number"] { width: 100%; min-height: 44px; border: 1px solid #899c9b; border-radius: .45rem; padding: .45rem .58rem; background: white; color: var(--ink); }
 .options { display: flex; flex-wrap: wrap; gap: .12rem .65rem; font-size: .88rem; }

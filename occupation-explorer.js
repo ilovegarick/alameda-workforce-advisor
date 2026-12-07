@@ -83,6 +83,7 @@ const pathways = {
 };
 
 const localJobKeywords = {
+  '21-1012.00':'career counselor',
   '15-1252.00':'software', '15-1253.00':'QA', '15-1299.09':'program manager',
   '13-1082.00':'project manager', '47-2031.00':'carpenter', '47-2061.00':'construction',
   '47-2111.00':'electrician', '47-2152.00':'pipefitter', '53-3032.00':'CDL'

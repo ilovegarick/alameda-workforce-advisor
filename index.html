@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alameda County Workforce Advisor | Career Path Planner</title>
-<link rel="stylesheet" href="styles.css?v=3">
-<script defer src="planner.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=4">
+<script defer src="planner.js?v=4"></script>
 <script defer src="employer-feeds.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <a class="skip-link" href="#planner">Skip to planner</a>
@@ -95,10 +95,11 @@
   </section>
   <section class="shell workspace" id="interactive-planner" aria-label="Career planner" hidden>
     <form id="preferences" class="panel">
-      <h2>Compare sample career paths</h2>
+      <h2 id="preferences-heading">Compare sample career paths</h2>
       <p id="occupation-focus" hidden></p>
-      <p>Start with your recent work or choose the skills you use. For any specific job title, <a href="explore.html">search the full occupation catalog</a>.</p>
+      <p data-sample-careers>Start with your recent work or choose the skills you use. For any specific job title, <a href="explore.html">search the full occupation catalog</a>.</p>
       <fieldset id="preferences-controls" disabled>
+        <div class="sample-inputs" data-sample-careers>
         <label for="background">Recent work</label>
         <select id="background" name="background">
           <option value="other">Choose a background or select skills below</option>
@@ -132,6 +133,7 @@
           <option value="dispatch">Dispatch jobs</option>
           <option value="welding">Welding training</option>
         </select>
+        </div>
         <details><summary>Optional schedule and work needs</summary>
         <p class="hint">Hours and transit add checks to your action plan. Urgency puts the job search first. Mostly seated work narrows the sample paths. The unemployment option adds EDD guidance.</p>
         <label for="availability">Work hours you can accept <span class="hint">(optional)</span></label>
@@ -149,6 +151,7 @@
         </details>
         <label for="zip">ZIP code for training</label>
         <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" value="94612" required>
+        <div class="sample-inputs" data-sample-careers>
         <fieldset class="group">
           <legend>Industries to compare</legend>
           <p class="hint">Leave all unchecked to compare across industries. The first five follow <a href="https://budget.alamedacountyca.gov/Content/pdf/FY25-26/Proposed%20Budget%20Ver%206.10.25%20with%20blank%20pages%20with%20letter%20344pm%20%28links%20fixed%29%20Revised%20at%204_59%20pm.pdf#page=26">Alameda County’s 2024 jobs ranking</a>.</p>
@@ -168,10 +171,11 @@
           <option value="1" selected>Open to short training</option>
           <option value="2">Open to a formal program</option>
         </select>
+        </div>
         <label for="pay">Target hourly pay <span class="hint">(optional)</span></label>
         <div class="money"><span aria-hidden="true">$</span><input id="pay" name="pay" type="number" min="1" max="999" step="0.01" inputmode="decimal" placeholder="28.00"></div>
-        <label class="benchmark"><input id="benchmark" name="benchmark" type="checkbox"> Compare target with the historical Bay Area median</label>
-        <div class="form-actions"><button type="submit">Compare careers <span aria-hidden="true">↗</span></button><button class="secondary" type="button" id="reset-preferences">Reset</button></div>
+        <label class="benchmark" data-sample-careers><input id="benchmark" name="benchmark" type="checkbox"> Compare target with the historical Bay Area median</label>
+        <div class="form-actions"><button type="submit"><span id="compare-label">Compare careers</span> <span aria-hidden="true">↗</span></button><button class="secondary" type="button" id="reset-preferences">Reset</button></div>
       </fieldset>
     </form>
     <section class="comparison" aria-labelledby="paths-heading">
@@ -207,7 +211,7 @@
         <p id="posting-target"></p>
         <div id="posting-rows"></div>
       </details>
-      <p class="wage-note">Where shown, card wages are May 2023 San Francisco–Oakland–Hayward medians across experience levels. They are neither local to other ZIP codes nor starting offers.</p>
+      <p class="wage-note" data-sample-careers>Where shown, card wages are May 2023 San Francisco–Oakland–Hayward medians across experience levels. They are neither local to other ZIP codes nor starting offers.</p>
       <div id="results" class="cards"></div>
       <section class="funding" aria-labelledby="funding-title">
         <h3 id="funding-title">Explore WIOA training funding</h3>

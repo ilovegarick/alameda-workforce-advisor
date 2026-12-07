@@ -8,6 +8,8 @@
   const startingParams = new URLSearchParams(location.hash.slice(1));
   let occupation = (startingParams.get('occupation') || '').trim().slice(0, 80);
   let postingKeyword = (startingParams.get('keyword') || '').trim().slice(0, 60);
+  if (occupation === 'Educational, Guidance, and Career Counselors and Advisors' &&
+      (!postingKeyword || postingKeyword === occupation)) postingKeyword = 'career counselor';
   quickForm?.addEventListener('submit', event => {
     event.preventDefault();
     const title = quickForm.querySelector('input').value.trim();
@@ -22,9 +24,11 @@
       postingKeyword = '';
       occupationFocus.hidden = true;
       history.replaceState(null, '', '#planner');
+      livePanel.open = false;
       showComparison();
+      heading.focus();
     });
-    occupationFocus.append(document.createTextNode('Job search focus: ' + occupation + '. Sample career comparisons use the choices below. '), clear);
+    occupationFocus.append(document.createTextNode('Job search focus: ' + occupation + '. '), clear);
     occupationFocus.hidden = false;
   }
   const results = document.querySelector('#results');
@@ -362,16 +366,26 @@
       preparation: Number(data.get('prep')),
       pay: data.has('benchmark') ? targetPay : null
     };
-    shortlist = compareCareers(comparedPreferences);
+    const focused = Boolean(occupation);
+    for (const node of document.querySelectorAll('[data-sample-careers]')) node.hidden = focused;
+    const preferencesHeading = document.querySelector('#preferences-heading');
+    const compareLabel = document.querySelector('#compare-label');
+    if (preferencesHeading) preferencesHeading.textContent = focused ? 'Job search preferences' : 'Compare sample career paths';
+    if (compareLabel) compareLabel.textContent = focused ? 'Update job plan' : 'Compare careers';
+    heading.textContent = focused ? occupation : 'Career paths';
+    download.textContent = focused ? 'Download job plan' : 'Download shortlist';
+    shortlist = focused ? [] : compareCareers(comparedPreferences);
     actionSteps = nextSteps({
-      ...comparedPreferences, targetPay, occupation, zip: comparedZip,
+      ...comparedPreferences, targetPay, occupation, occupationKeyword: postingKeyword, zip: comparedZip,
       availability: data.get('availability').trim(), urgent: data.has('urgent'),
       transit: data.has('transit'), benefits: data.has('benefits')
     });
     comparisonPending = false;
     download.disabled = false;
     results.replaceChildren(...shortlist.map(row => renderCard(row, comparedZip)));
-    status.textContent = shortlist.length
+    status.textContent = focused
+      ? 'Job search plan. Use CareerOneStop or CalJOBS for broader coverage. The employer pilot covers a limited set of companies.'
+      : shortlist.length
       ? (initial ? 'Starting example · ' : '') + shortlist.length + ' paths to explore'
       : 'No sample paths match these settings. Try fewer filters or search the full occupation catalog.';
     renderActionPlan(actionSteps);
@@ -396,7 +410,8 @@
     comparisonPending = true;
     download.disabled = true;
     resetLiveJobs();
-    status.textContent = 'Inputs changed. Compare again to update your results and download a shortlist.';
+    status.textContent = occupation ? 'Inputs changed. Update your job plan to apply them.'
+      : 'Inputs changed. Compare again to update your results and download a shortlist.';
     refreshPostingCheck();
   });
   form.elements.background.addEventListener('change', applyPreset);
@@ -413,7 +428,7 @@
 
   download.addEventListener('click', () => {
     if (comparisonPending) return;
-    const compatible = selectedCareers().filter(role => careerMatchesGoal(role, comparedPreferences));
+    const compatible = (occupation ? [] : selectedCareers()).filter(role => careerMatchesGoal(role, comparedPreferences));
     const rows = compatible.length ? compatible.map(role => evaluateCareer(role, comparedPreferences)) : shortlist;
     const postingNotes = postings.flatMap(({title, source, startingPay, checks}) => {
       if (![title, source, startingPay].some(input => input.value.trim())) return [];
@@ -422,10 +437,9 @@
       return ['', title.value.trim() || 'Posting', ...(result.source ? [result.source] : []), postingMessage(result), ...review];
     });
     const contents = [
-      'Workforce Advisor — career shortlist',
+      occupation ? 'Workforce Advisor — job plan for ' + occupation : 'Workforce Advisor — career shortlist',
       'Training search ZIP: ' + comparedZip,
-      'Wage context: May 2023 BLS metro median across experience levels.',
-      wageSource,
+      ...(occupation ? [] : ['Wage context: May 2023 BLS metro median across experience levels.', wageSource]),
       ...actionSteps.flatMap(step => ['', step.title, step.text, ...step.links.map(({label, href}) => label + ': ' + href)]),
       ...rows.flatMap(({role, shared, preparationTradeoff, payStatus}) => [
         '',
@@ -465,5 +479,5 @@
   }
   document.querySelector('#interactive-planner').hidden = false;
   document.querySelector('#static-planner').hidden = true;
-  if (occupation) document.querySelector('#planner').focus();
+  if (occupation) heading.focus();
 })();
